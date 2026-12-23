@@ -506,7 +506,7 @@ class VideoTranscript(TimeStampedModel):
     @classmethod
     def create(
             cls, video, language_code, file_format, content, provider
-    ):  # pylint: disable=too-many-positional-arguments
+    ):
         """
         Create a Video Transcript.
 
