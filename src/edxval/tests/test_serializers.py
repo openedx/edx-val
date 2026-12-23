@@ -142,7 +142,7 @@ class SerializerTests(TestCase):
         self.assertFalse(serializer.is_valid())
         self.assertEqual(
             serializer.errors.get("encoded_videos"),
-            [{"profile": ["This field is required."]}]
+            {0: {"profile": ["This field is required."]}}
         )
 
     def test_wrong_input_type(self):
