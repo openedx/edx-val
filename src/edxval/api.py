@@ -291,10 +291,11 @@ def get_video_transcript_data(video_id, language_code):
     video_transcript = VideoTranscript.get_or_none(video_id, language_code)
     if video_transcript:
         try:
-            return dict(
-                file_name=video_transcript.filename,
-                content=video_transcript.transcript.file.read()
-            )
+            with video_transcript.transcript.open('rb') as transcript_file:
+                return dict(
+                    file_name=video_transcript.filename,
+                    content=transcript_file.read()
+                )
         except FileNotFoundError as f_err:
             err_msg = f"Transcript for video {video_id} not found: {f_err.filename}"
             logger.error(err_msg)
