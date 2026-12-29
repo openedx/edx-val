@@ -2825,6 +2825,14 @@ class TranscriptTest(TestCase):
         transcript = api.get_video_transcript_data(video_id=video_id, language_code=language_code)
         self.assertDictEqual(transcript, expected_transcript)
 
+    def test_get_video_transcript_data_closes_file(self):
+        """The file must be closed before the caller can replace or delete it."""
+        transcript = self.v1_transcript1
+        with patch.object(VideoTranscript, 'get_or_none', return_value=transcript):
+            api.get_video_transcript_data('super-soaker', 'en')
+
+        self.assertTrue(transcript.transcript.closed)
+
     def test_get_video_transcript_url(self):
         """
         Verify that `get_video_transcript_url` api function works as expected.
